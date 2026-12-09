@@ -272,6 +272,8 @@ function mubook_pluginfile($course, $cm, $context, $filearea, $args, $forcedownl
     if (!$context instanceof context_module) {
         return false;
     }
+    // Already enforced by require_course_login() through cm_info::$uservisible, checked for consistency with view pages.
+    require_capability('mod/mubook:view', $context);
 
     $contentid = (int)array_shift($args);
 
