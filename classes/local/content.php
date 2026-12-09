@@ -475,6 +475,9 @@ abstract class content {
     /**
      * Is current user allowed to delete the content?
      *
+     * Unsafe content does not require 'mod/mubook:usexss' for deletion,
+     * removing content cannot add scripts, editors may delete any content they can see.
+     *
      * @return bool
      */
     public function can_delete(): bool {
