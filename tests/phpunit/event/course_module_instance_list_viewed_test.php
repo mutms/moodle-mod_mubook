@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
- * All chapters viewed event test.
+ * Course module instance list viewed event test.
  *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda

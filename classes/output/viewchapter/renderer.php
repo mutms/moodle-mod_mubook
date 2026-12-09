@@ -155,7 +155,7 @@ class renderer extends \plugin_renderer_base {
             }
             $actions = new \mod_mubook\hook\content_actions($content, $chapter, $toc, $this->page->url, $editing);
 
-            // We want smaller headings to match viewall page.
+            // We want smaller headings to match viewall page, the offset affects Markdown only.
             $contenthtml = $content->render($this, $toc, $editing, 3, 1);
             $post = new \mod_mubook\hook\content_post_render($contenthtml, $content, $chapter, $this, $toc, $editing, 3, 1);
             $contenthtml = $post->html;

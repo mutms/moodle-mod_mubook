@@ -55,8 +55,7 @@ Composer runs inside this directory, `composer.json` sets `"vendor-dir": "."`.
    To allow a new major version edit the constraint in `composer.json` first.
 3. Update the versions in `thirdpartylibs.xml` of the plugin, add or remove libraries there
    when the dependency tree changed (`composer show --tree`).
-4. Remove files Composer does not need for runtime only when they are not referenced by the
-   generated maps, the maps are the only thing the loader uses.
+4. Only remove files that the generated maps do not reference, the loader uses nothing else.
 5. Run the plugin PHPUnit and Behat tests, then commit the whole directory including
    `composer.json`, `composer.lock`, `composer/` and this README.
 

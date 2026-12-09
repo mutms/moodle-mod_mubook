@@ -69,8 +69,8 @@ class backup_mubook_activity_task extends backup_activity_task {
         $search  = "/($base\/mod\/mubook\/view.php\?id=)([0-9]+)/";
         $content = preg_replace($search, '$@MUBOOKVIEWBYID*$2@$', $content);
 
-        // Link to mubook view by mubookid.
-        $search  = "/($base\/mod\/mubook\/view.php\?b=)([0-9]+)/";
+        // Link to mubook view by mubook id (m parameter).
+        $search  = "/($base\/mod\/mubook\/view.php\?m=)([0-9]+)/";
         $content = preg_replace($search, '$@MUBOOKVIEWBYM*$2@$', $content);
 
         // Link to chapter.
@@ -81,8 +81,8 @@ class backup_mubook_activity_task extends backup_activity_task {
         $search  = "/($base\/mod\/mubook\/viewall.php\?id=)([0-9]+)/";
         $content = preg_replace($search, '$@MUBOOKVIEWALLBYID*$2@$', $content);
 
-        // Link to all chapters view by mubookid.
-        $search  = "/($base\/mod\/mubook\/viewall.php\?b=)([0-9]+)/";
+        // Link to all chapters view by mubook id (m parameter).
+        $search  = "/($base\/mod\/mubook\/viewall.php\?m=)([0-9]+)/";
         $content = preg_replace($search, '$@MUBOOKVIEWALLBYM*$2@$', $content);
 
         return $content;

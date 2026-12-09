@@ -18,7 +18,7 @@
 // phpcs:disable moodle.Files.LineLength.TooLong
 
 /**
- * This page lists all the instances of book in a particular course
+ * Lists all interactive books in a course.
  *
  * @package    mod_mubook
  * @copyright  2004 Petr Skoda
@@ -34,7 +34,6 @@ $course = $DB->get_record('course', ['id' => $id], '*', MUST_EXIST);
 require_course_login($course, true);
 
 $strbooks = get_string('modulenameplural', 'mod_mubook');
-$strbook = get_string('modulename', 'mod_mubook');
 $strname = get_string('name');
 $strintro = get_string('moduleintro');
 $strlastmodified = get_string('lastmodified');

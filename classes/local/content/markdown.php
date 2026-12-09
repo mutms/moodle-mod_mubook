@@ -53,6 +53,7 @@ final class markdown extends \mod_mubook\local\content {
         ];
         $html = markdown_formatter::convert_to_html($this->data1 ?? '', $options);
 
+        // The HTML is already cleaned, format_text() applies filters and cleans again.
         $formatoptions = [
             'noclean' => false,
             'para' => false,

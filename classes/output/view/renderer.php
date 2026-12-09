@@ -23,7 +23,7 @@ use mod_mubook\local\toc;
 use mod_mubook\local\chapter;
 
 /**
- * Renderer for view.php file in edit mode.
+ * Renderer for view.php.
  *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda
@@ -31,7 +31,7 @@ use mod_mubook\local\chapter;
  */
 class renderer extends \plugin_renderer_base {
     /**
-     * Render page with editable TOC.
+     * Render table of contents, with actions in edit mode.
      *
      * @param toc $toc
      * @return string
@@ -103,7 +103,7 @@ class renderer extends \plugin_renderer_base {
                     continue;
                 }
                 $actions = new \mod_mubook\hook\chapter_actions($subchapter, $toc, $this->page->url, $editing);
-                $data['orphaned']['subchapters'] = [
+                $data['orphaned']['subchapters'][] = [
                     'chapterid' => $subchapter->id,
                     'numbers' => null,
                     'title' => $subchapter->format_title(),
@@ -117,7 +117,7 @@ class renderer extends \plugin_renderer_base {
     }
 
     /**
-     * Render page with just buttons.
+     * Render notification for a book without chapters.
      *
      * @param toc $toc
      * @return string

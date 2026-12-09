@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * Update chapter title.
+ * Move chapter or sub-chapter.
  *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda

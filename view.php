@@ -88,6 +88,7 @@ if ($headeractions) {
     $PAGE->add_header_action($headeractions);
 }
 
+// Completion is not marked here, only on the last chapter page and the all chapters page.
 \mod_mubook\event\course_module_viewed::create_from_mubook($mubook, $context)->trigger();
 
 echo $OUTPUT->header();

@@ -163,7 +163,7 @@ abstract class content_update_base extends form {
     }
 
     /**
-     * To be called from content::update() methods before record is updated.
+     * To be called from content::update() before the record is updated.
      *
      * @param stdClass $record
      * @param stdClass $data
@@ -175,7 +175,7 @@ abstract class content_update_base extends form {
     }
 
     /**
-     * To be called from content::updated() methods after record is udpated.
+     * To be called from content::update() after the record is updated.
      *
      * @param stdClass $record
      * @param stdClass $data

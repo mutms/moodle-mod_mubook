@@ -72,7 +72,7 @@ final class chapter_delete extends form {
     }
 
     /**
-     * Does the chapter have any subchapters?
+     * Returns the number of sub-chapters, 0 for sub-chapters.
      *
      * @param \mod_mubook\local\chapter $chapter
      * @return int

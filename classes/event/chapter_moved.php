@@ -23,7 +23,7 @@ use mod_mubook\local\chapter;
 use stdClass;
 
 /**
- * Interactive book chapter updated event.
+ * Interactive book chapter moved event.
  *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda

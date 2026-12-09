@@ -244,6 +244,14 @@ final class disclosure_test extends \advanced_testcase {
         $content1 = self::refetch_content($content1);
         $this->assertSame('{"labelshow":"Show","labelhide":"Hide","labelprinted":"Printed"}', $content1->data1);
         $this->assertSame('0', $content1->hidden);
+
+        // Labels that are not submitted are kept.
+        $content1 = $content1->update((object)[
+            'id' => $content1->id,
+            'labelshow' => 'Reveal',
+        ]);
+        $content1 = self::refetch_content($content1);
+        $this->assertSame('{"labelshow":"Reveal","labelhide":"Hide","labelprinted":"Printed"}', $content1->data1);
     }
 
     public function test_delete(): void {

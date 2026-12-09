@@ -74,7 +74,7 @@ class renderer extends \plugin_renderer_base {
         $html = '';
         foreach ($contents as $content) {
             if ($content->hidden || !$content->can_view()) {
-                // No hidden chapters in full view!
+                // Hidden content is never shown here, not even to users who can view it.
                 continue;
             }
             if ($chapter->parentid) {

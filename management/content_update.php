@@ -65,6 +65,7 @@ $content = $cman->create_instance($contentrecord, $chapter);
 if (!$content->can_update()) {
     redirect($returnurl);
 }
+// Content types may provide their own management page via get_update_url(), refuse to handle them here.
 $expectedurl = $content->get_update_url();
 if (!$currenturl->compare($expectedurl, URL_MATCH_BASE)) {
     throw new \core\exception\coding_exception('Incorrect content update page used.');

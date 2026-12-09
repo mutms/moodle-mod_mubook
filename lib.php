@@ -32,7 +32,7 @@ use mod_mubook\local\markdown_formatter;
  * Add book instance.
  *
  * @param stdClass $data
- * @param stdClass $mform
+ * @param mod_mubook_mod_form|null $mform
  * @return int new book instance id
  */
 function mubook_add_instance($data, $mform) {
@@ -48,6 +48,7 @@ function mubook_add_instance($data, $mform) {
 
     $menu = markdown_formatter::get_html_options();
     if (!isset($data->markdownhtml) || !isset($menu[$data->markdownhtml])) {
+        // The safest option when not specified, the form and admin default is HTML_ALLOW.
         $data->markdownhtml = markdown_formatter::HTML_STRIP;
     }
 
@@ -69,7 +70,7 @@ function mubook_add_instance($data, $mform) {
  * Update book instance.
  *
  * @param stdClass $data
- * @param stdClass $mform
+ * @param mod_mubook_mod_form|null $mform
  * @return bool true
  */
 function mubook_update_instance($data, $mform) {
@@ -147,7 +148,7 @@ function mubook_delete_instance($id) {
  * Supported features.
  *
  * @param string $feature FEATURE_xx constant for requested feature
- * @return bool|int True if module supports feature, false if not, null if doesn't know or string for the module purpose.
+ * @return bool|int|string|null true if supported, false if not, null if unknown, or string for the module purpose
  */
 function mubook_supports($feature) {
     switch ($feature) {
@@ -241,6 +242,8 @@ function mod_mubook_core_calendar_provide_event_action(
 
 /**
  * Get icon mapping for font-awesome.
+ *
+ * @return array
  */
 function mod_mubook_get_fontawesome_icon_map() {
     return [

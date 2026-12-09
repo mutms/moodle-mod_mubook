@@ -79,7 +79,11 @@ final class disclosure_update extends \mod_mubook\local\form\content_update_base
 
     #[\Override]
     public static function before_db_update(stdClass $record, stdClass $data, chapter $chapter, stdClass $mubook, \context_module $context): void {
-        $options = (array)json_decode($record->data1 ?? '[]');
+        global $DB;
+
+        // The update record has only the changed fields, keep labels that were not submitted.
+        $current = $DB->get_field('mubook_content', 'data1', ['id' => $record->id]);
+        $options = (array)json_decode($current ?: '[]');
 
         if (property_exists($data, 'labelshow')) {
             $options['labelshow'] = $data->labelshow;

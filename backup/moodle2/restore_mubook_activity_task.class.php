@@ -42,7 +42,7 @@ class restore_mubook_activity_task extends restore_activity_task {
      * Define (add) particular steps this activity can have.
      */
     protected function define_my_steps() {
-        // Choice only has one structure step.
+        // Only one structure step.
         $this->add_step(new restore_mubook_activity_structure_step('mubook_structure', 'mubook.xml'));
     }
 

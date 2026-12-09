@@ -30,7 +30,7 @@ use core_tag\output\tagindex;
 /**
  * Returns book chapters tagged with a specified tag.
  *
- * This is a callback used by the tag area mod_mubook/book_chapter to search for book chapters
+ * This is a callback used by the tag area mod_mubook/mubook_chapter to search for book chapters
  * tagged with a specific tag.
  *
  * @param core_tag_tag $tag
@@ -53,7 +53,7 @@ function mod_mubook_get_tagged_chapters(core_tag_tag $tag, $exclusivemode = fals
                      cm.id AS cmid, c.id AS courseid, c.shortname, c.fullname, $ctxselect
                 FROM {mubook_chapter} bc
                 JOIN {mubook} b ON b.id = bc.mubookid
-                JOIN {modules} m ON m.name='book'
+                JOIN {modules} m ON m.name = 'mubook'
                 JOIN {course_modules} cm ON cm.module = m.id AND cm.instance = b.id
                 JOIN {tag_instance} tt ON bc.id = tt.itemid
                 JOIN {course} c ON cm.course = c.id
@@ -65,7 +65,7 @@ function mod_mubook_get_tagged_chapters(core_tag_tag $tag, $exclusivemode = fals
     $params = ['itemtype' => 'mubook_chapter', 'tagid' => $tag->id, 'component' => 'mod_mubook', 'coursemodulecontextlevel' => CONTEXT_MODULE];
 
     if ($ctx) {
-        $context = $ctx ? context::instance_by_id($ctx) : context_system::instance();
+        $context = context::instance_by_id($ctx);
         $query .= $rec ? ' AND (ctx.id = :contextid OR ctx.path LIKE :path)' : ' AND ctx.id = :contextid';
         $params['contextid'] = $context->id;
         $params['path'] = $context->path . '/%';

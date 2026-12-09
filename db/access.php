@@ -59,7 +59,7 @@ $capabilities = [
         ],
     ],
 
-    /* Add new chapters to book. */
+    /* Add, update, move and delete chapters, including tags. */
     'mod/mubook:editchapter' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_MODULE,
@@ -80,7 +80,7 @@ $capabilities = [
         ],
     ],
 
-    /* View hidden content, see hidden flag in mubook_content table. */
+    /* View hidden content and hide or unhide content, see hidden flag in mubook_content table. */
     'mod/mubook:viewhiddencontent' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,
@@ -91,7 +91,7 @@ $capabilities = [
         ],
     ],
 
-    /* Allow use of unsafe HTML markup and files. */
+    /* Create and update unsafe raw HTML content and mark it as trusted, trusted content is output without cleaning. */
     'mod/mubook:usexss' => [
         'riskbitmask' => RISK_XSS,
 

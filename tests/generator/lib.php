@@ -47,7 +47,7 @@ class mod_mubook_generator extends \testing_module_generator {
     /**
      * Create a chapter.
      *
-     * @param stdClass|array $record
+     * @param stdClass|array $record mubookid, optional title, subchapter, position and tags, see chapter::create()
      * @return chapter
      */
     public function create_chapter(stdClass|array $record): chapter {
@@ -86,6 +86,7 @@ class mod_mubook_generator extends \testing_module_generator {
         $context = context_module::instance($cm->id);
         $chapter = new chapter($chapterrecord, $mubook, $context);
 
+        // Type 'unknown' creates markdown content and then changes its type to an unregistered one.
         $changetounknown = false;
         if ($record->type === 'unknown') {
             $changetounknown = true;
@@ -105,7 +106,7 @@ class mod_mubook_generator extends \testing_module_generator {
         $content = $classname::create($record);
 
         if ($changetounknown) {
-            $DB->set_field('mubook_content', 'type', 'xyzunknowncyz', ['id' => $content->id]);
+            $DB->set_field('mubook_content', 'type', 'xyzunknownxyz', ['id' => $content->id]);
             $DB->set_field('mubook_content', 'data1', null, ['id' => $content->id]);
             $contentrecord = $DB->get_record('mubook_content', ['id' => $content->id], '*', MUST_EXIST);
             $content = $cman->create_instance($contentrecord, $chapter);

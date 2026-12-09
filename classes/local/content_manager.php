@@ -56,10 +56,9 @@ final class content_manager {
     }
 
     /**
-     * Returns all available content classes,
-     * note that unknown content class is not included.
+     * Returns content type names indexed by type, sorted by name.
      *
-     * @param bool $safeonly
+     * @param bool $safeonly true excludes types requiring mod/mubook:usexss
      * @return string[]
      */
     public function get_types_menu(bool $safeonly): array {

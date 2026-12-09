@@ -70,6 +70,7 @@ $classname = $cman->get_class($type);
 if (!$classname || !$classname::can_create($chapter, $mubook, $context)) {
     redirect($returnurl);
 }
+// Content types may provide their own management page via get_create_url(), refuse to handle them here.
 $expectedurl = $classname::get_create_url($chapter, $sortorder);
 if (!$currenturl->compare($expectedurl, URL_MATCH_BASE)) {
     throw new \core\exception\coding_exception('Incorrect content create page used.');

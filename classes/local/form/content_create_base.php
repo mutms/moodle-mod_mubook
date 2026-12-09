@@ -61,9 +61,9 @@ abstract class content_create_base extends form {
      *
      * @param url $url form target url, the page with all its parameters
      * @param chapter $chapter
-     * @param int $sortorder
+     * @param int $sortorder 1 means first, 0 means last
      * @param toc $toc
-     * @param int $fromcreatechapterid
+     * @param int $fromcreatechapterid -1 when not part of chapter creation, 0 when started from the table of contents, otherwise id of the chapter page it started from
      * @return static
      */
     public static function init_form(url $url, chapter $chapter, int $sortorder, toc $toc, int $fromcreatechapterid): static {
@@ -167,7 +167,7 @@ abstract class content_create_base extends form {
     }
 
     /**
-     * To be called from content::create() methods before record is inserted.
+     * To be called from content::create() before the record is inserted.
      *
      * @param stdClass $record
      * @param stdClass $data
@@ -179,7 +179,7 @@ abstract class content_create_base extends form {
     }
 
     /**
-     * To be called from content::create() methods after record is inserted.
+     * To be called from content::create() after the record is inserted.
      *
      * @param stdClass $record
      * @param stdClass $data

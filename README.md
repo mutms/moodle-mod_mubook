@@ -12,13 +12,16 @@ content types, and safer student editing capabilities.
 
 * Modern look and feel with redesigned chapter navigation
 * Full-page table of contents and chapter overview page
-* Full support for GitHub Flavored Markdown, including relative file links
+* GitHub Flavored Markdown (tables, strikethrough, task lists and alerts) plus math formulas,
+  with relative links to attached files; autolinking is left to Moodle filters
 * Support for new chapter content types including interactive elements
 * Hidden chapter content (replaces hidden chapters)
-* Optimised print support on regular book pages (replaces print sub-plugin)
+* Print-friendly styles, the whole book can be printed from the View all chapters page (replaces print sub-plugin)
 * Editing of unsafe HTML controlled by a separate capability — safe to allow student editing
 
 ## Requirements
+
+Moodle™ LMS 5.3.
 
 > This plugin is included in the [MuTMS distribution](https://github.com/mutms/mutms) —
 > no manual installation needed if you use the distribution.
@@ -26,6 +29,18 @@ content types, and safer student editing capabilities.
 Required plugins:
 
 * [Additional tools library plugin](https://github.com/mutms/moodle-tool_mulib)
+
+## Security model
+
+* _mod/mubook:usexss_ (XSS risk, managers only by default) is required to create or update
+  "Unsafe raw HTML" content and to mark it as trusted. Trusted content is output without cleaning.
+* Untrusted unsafe content is cleaned like any other HTML and its files are always downloaded.
+* HTML and Markdown content is always cleaned, including Markdown with "Allow HTML",
+  files attached to it are always downloaded. This makes it safe to let students edit books.
+* _mod/mubook:editcontent_ allows deleting any visible content, including unsafe content.
+* Hidden content requires _mod/mubook:viewhiddencontent_.
+* Restore of unsafe content is controlled by the _mubook/restoreothertrustunsafe_ setting,
+  restore capabilities carry XSS risk in Moodle in general.
 
 ## Documentation
 

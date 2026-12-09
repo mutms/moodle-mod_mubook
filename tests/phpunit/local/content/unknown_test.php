@@ -113,7 +113,7 @@ final class unknown_test extends \advanced_testcase {
             'type' => 'unknown',
         ]);
 
-        $this->assertSame('1 - Unknown content type (xyzunknowncyz)', $content1->get_identification());
+        $this->assertSame('1 - Unknown content type (xyzunknownxyz)', $content1->get_identification());
     }
 
     public function test_is_unsafe(): void {

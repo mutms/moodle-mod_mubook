@@ -23,7 +23,7 @@ use mod_mubook\local\toc;
 use mod_mubook\hook\content_post_render;
 
 /**
- * Solution disclosure buttons affecting the next content block
+ * Solution disclosure buttons affecting the next content block.
  *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda
@@ -75,7 +75,7 @@ final class disclosure extends \mod_mubook\local\content {
     }
 
     /**
-     * Hook callback - wraps target with collapsible dic.
+     * Hook callback - wraps target with collapsible div.
      *
      * @param content_post_render $hook
      * @return void

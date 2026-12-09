@@ -26,7 +26,7 @@ use tool_mulib\muform\element\info;
 use tool_mulib\muform\element\text;
 
 /**
- * Create disclosure buttons.
+ * Create disclosure button.
  *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda

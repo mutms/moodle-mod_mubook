@@ -163,7 +163,7 @@ final class generator_test extends \advanced_testcase {
             'type' => 'unknown',
         ]);
         $this->assertInstanceOf(\mod_mubook\local\content\unknown::class, $content1);
-        $this->assertSame('xyzunknowncyz', $content1->type);
+        $this->assertSame('xyzunknownxyz', $content1->type);
         $this->assertSame($chapter->id, $content1->chapterid);
         $this->assertSame('2', $content1->sortorder);
         $this->assertSame(null, $content1->data1);

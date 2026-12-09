@@ -46,7 +46,7 @@ if ($ADMIN->fulltree) {
     // New module editing form defaults.
 
     $settings->add(new admin_setting_heading(
-        'bookmodeditdefaults',
+        'mubookmodeditdefaults',
         get_string('modeditdefaults', 'admin'),
         get_string('condifmodeditdefaults', 'admin')
     ));

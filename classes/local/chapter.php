@@ -70,7 +70,8 @@ final class chapter {
     /**
      * Create a new chapter.
      *
-     * @param stdClass $data
+     * @param stdClass $data mubookid, title, subchapter, position (id of chapter to insert after,
+     *                    for sub-chapters a top-level chapter id means first in it) and optional tags
      * @return chapter
      */
     public static function create(stdClass $data): chapter {
@@ -148,7 +149,7 @@ final class chapter {
     }
 
     /**
-     * Update chapter title.
+     * Update chapter title and tags.
      *
      * @param stdClass $data
      * @return chapter
@@ -414,12 +415,12 @@ final class chapter {
     }
 
     /**
-     * Returns dialog link for creation of a chapter?
+     * Returns dialog link for creation of a chapter.
      *
      * @param stdClass $mubook
      * @param int $position
      * @param bool $subchapter
-     * @param int $fromcreatechapterid
+     * @param int $fromcreatechapterid -1 when not part of chapter creation, 0 when started from the table of contents, otherwise id of the chapter page it started from
      * @return link
      */
     public static function get_create_link(stdClass $mubook, int $position, bool $subchapter, int $fromcreatechapterid = -1): link {

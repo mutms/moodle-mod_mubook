@@ -78,6 +78,7 @@ class backup_mubook_activity_structure_step extends backup_activity_structure_st
 
         // Define sources.
         $mubook->set_source_table('mubook', ['id' => backup::VAR_ACTIVITYID]);
+        // Top-level chapters first so that parent ids can be mapped on restore, sortorder is recalculated on restore.
         $chapter->set_source_table('mubook_chapter', ['mubookid' => backup::VAR_PARENTID], 'parentid IS NULL DESC, sortorder ASC, parentid ASC');
         $content->set_source_table('mubook_content', ['chapterid' => backup::VAR_PARENTID], 'sortorder ASC');
 
@@ -99,7 +100,7 @@ class backup_mubook_activity_structure_step extends backup_activity_structure_st
         $mubook->add_child($tags);
         $tags->add_child($tag);
 
-        // All these source definitions only happen if we are including user info.
+        // Chapter tags are included only when the tag area is enabled.
         if (core_tag_tag::is_enabled('mod_mubook', 'mubook_chapter')) {
             $tag->set_source_sql('SELECT t.id, ti.itemid, t.rawname
                                     FROM {tag} t

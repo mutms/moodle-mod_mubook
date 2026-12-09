@@ -59,7 +59,6 @@ final class chapter_create extends form {
         }
 
         if ($topchapters) {
-            // Always use chapter numbers here.
             if ($subchapter) {
                 $afteroptions = new options();
                 $positions = [];

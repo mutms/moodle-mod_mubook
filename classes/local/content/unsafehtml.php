@@ -53,6 +53,8 @@ final class unsafehtml extends \mod_mubook\local\content {
 
         // Filtering may break raw HTML, skip it here.
 
+        // Trusted content is output raw, only users with mod/mubook:usexss (RISK_XSS) can create or update it
+        // or set the trusted flag. Untrusted content is cleaned like any other HTML.
         if ($this->unsafetrusted != 1) {
             $html = clean_text($html, FORMAT_HTML);
         }
@@ -67,6 +69,8 @@ final class unsafehtml extends \mod_mubook\local\content {
 
     #[\Override]
     public function send_file(string $fullpath, bool $forcedownload, array $options) {
+        // Files of untrusted content are always downloaded, trusted ones may be served inline,
+        // including SVG, so that raw HTML can embed them.
         if ($this->unsafetrusted == 1) {
             if (!$forcedownload) {
                 $options['dontforcesvgdownload'] = true;

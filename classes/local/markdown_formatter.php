@@ -20,7 +20,6 @@
 // phpcs:disable moodle.Commenting.VariableComment.Missing
 // phpcs:disable moodle.Commenting.MissingDocblock.Function
 // phpcs:disable moodle.Commenting.InlineComment.TypeHintingMatch
-// phpcs:disable moodle.Commenting.InlineComment.TypeHintingMatch
 
 namespace mod_mubook\local;
 
@@ -70,7 +69,7 @@ final class markdown_formatter {
      * Convert Markdown to HTML.
      *
      * @param string $markdown
-     * @param array $options
+     * @param array $options html (HTML_* constant, default strip), filebase, firstheading, headingoffset
      * @return string
      */
     public static function convert_to_html(string $markdown, array $options = []): string {
@@ -84,6 +83,7 @@ final class markdown_formatter {
         $headingoffset = $options['headingoffset'] ?? 0;
 
         $config = [
+            // Not applied by the custom link and image renderers below, clean_text() removes unsafe URLs at the end.
             'allow_unsafe_links' => false,
             'max_nesting_level' => 20,
             'max_delimiters_per_line' => 100,

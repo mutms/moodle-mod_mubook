@@ -26,6 +26,8 @@ use mod_mubook\local\content;
 /**
  * Hook triggered after content is rendered.
  *
+ * Callbacks may replace the HTML, it is output as is, so they must return safe HTML.
+ *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

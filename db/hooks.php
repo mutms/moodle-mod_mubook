@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * Certifications hook callbacks.
+ * Interactive book hook callbacks.
  *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda

@@ -4,6 +4,47 @@
     <location>pix/monologo.svg</location>
     <name>book icon from Bootstrap icons</name>
     <license>MIT</license>
+    <repository>https://github.com/twbs/icons</repository>
+  </library>
+  <library>
+    <location>pix/chapter.svg</location>
+    <name>Font-Awesome File lines icon</name>
+    <version>7.1.0</version>
+    <license>CC BY</license>
+    <licenseversion>4.0</licenseversion>
+    <repository>https://github.com/FortAwesome/Font-Awesome</repository>
+  </library>
+  <library>
+    <location>pix/content_create.svg</location>
+    <name>Font-Awesome Plus icon</name>
+    <version>6.7.2</version>
+    <license>CC BY</license>
+    <licenseversion>4.0</licenseversion>
+    <repository>https://github.com/FortAwesome/Font-Awesome</repository>
+  </library>
+  <library>
+    <location>pix/subchapter.svg</location>
+    <name>Font-Awesome File icon</name>
+    <version>6.5.2</version>
+    <license>CC BY</license>
+    <licenseversion>4.0</licenseversion>
+    <repository>https://github.com/FortAwesome/Font-Awesome</repository>
+  </library>
+  <library>
+    <location>pix/toc.svg</location>
+    <name>Font-Awesome Map icon</name>
+    <version>7.1.0</version>
+    <license>CC BY</license>
+    <licenseversion>4.0</licenseversion>
+    <repository>https://github.com/FortAwesome/Font-Awesome</repository>
+  </library>
+  <library>
+    <location>pix/viewall.svg</location>
+    <name>Font-Awesome Print icon</name>
+    <version>7.1.0</version>
+    <license>CC BY</license>
+    <licenseversion>4.0</licenseversion>
+    <repository>https://github.com/FortAwesome/Font-Awesome</repository>
   </library>
   <library>
     <location>vendor/dflydev/dot-access-data</location>

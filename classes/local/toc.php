@@ -38,12 +38,12 @@ final class toc {
     /** @var int 1., 1.1., 1.2., ... */
     public const NUMBERING_DOTTRAILING = 2;
 
-    /** @var stdClass  */
+    /** @var stdClass */
     private $mubook;
     /** @var \context_module book context */
     private $context;
 
-    /** @var chapter[] array of ordered chapter records with additional numbers array */
+    /** @var chapter[] ordered chapters, numbers are in $chapternumbers */
     private $chapters;
     /** @var chapter[] array of chapters that are not attached properly to TOC */
     private $orphaned = [];
@@ -67,7 +67,7 @@ final class toc {
         $chapternumbers = [];
         $addchildren = function (?int $parentid, array $numbers) use (&$allchapters, &$chapters, &$chapternumbers, &$addchildren, $mubook, $context): void {
             if (count($numbers) >= 2) {
-                // Nesting problem.
+                // Only one sub-chapter level is supported, deeper chapters become orphaned.
                 return;
             }
             $i = 0;
@@ -141,10 +141,10 @@ final class toc {
     }
 
     /**
-     * Returns a book chapter if exists.
+     * Returns a book chapter if exists, orphaned chapters are returned too.
      *
      * @param int $chapterid
-     * @param int $strictness
+     * @param int $strictness MUST_EXIST or IGNORE_MISSING
      * @return chapter|null
      */
     public function get_chapter(int $chapterid, int $strictness = MUST_EXIST): ?chapter {
@@ -201,9 +201,8 @@ final class toc {
         return $last;
     }
 
-
     /**
-     * Returns previous chapter of the give chapter.
+     * Returns previous chapter of the given chapter.
      *
      * @param int $chapterid
      * @return chapter|null
@@ -220,7 +219,7 @@ final class toc {
     }
 
     /**
-     * Returns next chapter of the givem chapter.
+     * Returns next chapter of the given chapter.
      *
      * @param int $chapterid
      * @return chapter|null
@@ -237,7 +236,6 @@ final class toc {
         }
         return null;
     }
-
 
     /**
      * Returns chapter numbering options.
@@ -272,7 +270,7 @@ final class toc {
      * @return string|null
      */
     public function format_chapter_numbers(int $chapterid): ?string {
-        if (0 == $this->mubook->numbering) {
+        if (self::NUMBERING_NONE == $this->mubook->numbering) {
             return null;
         }
 
@@ -281,11 +279,11 @@ final class toc {
             return null;
         }
 
-        if (2 == $this->mubook->numbering) {
+        if (self::NUMBERING_DOTTRAILING == $this->mubook->numbering) {
             return implode('.', $numbers) . '.';
         }
 
-        // Option 1 is the default.
+        // NUMBERING_DOTSEPARATOR is the default.
         return implode('.', $numbers);
     }
 
@@ -309,7 +307,6 @@ final class toc {
 
         return $numbers . ' ' . $title;
     }
-
 
     /**
      * Fix all sortorder fields of non-orphaned chapters if necessary.

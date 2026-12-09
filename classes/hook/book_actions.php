@@ -35,7 +35,7 @@ use core\url;
 final class book_actions {
     /** @var toc */
     public $toc;
-    /** @var string */
+    /** @var url */
     public $pageurl;
     /** @var bool */
     public $editing;

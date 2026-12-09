@@ -30,6 +30,9 @@ final class html_formatter {
     /**
      * Make sure the headings start with given level.
      *
+     * Stops at the first heading whose opening and closing levels differ,
+     * the rest of the HTML is left unchanged.
+     *
      * @param string $html
      * @param int $firstheading
      * @return string

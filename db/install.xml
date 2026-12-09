@@ -47,15 +47,15 @@
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="type" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Content type - short internal name"/>
         <FIELD NAME="chapterid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Chapter where the content is shown"/>
-        <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="1-based order number of chapter, unique in parent chapter or top level of each book"/>
+        <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="1-based position of content in the chapter, unique per chapter"/>
         <FIELD NAME="data1" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="General data"/>
         <FIELD NAME="data2" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="General data"/>
         <FIELD NAME="data3" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="General data"/>
         <FIELD NAME="auxint1" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="General integer"/>
         <FIELD NAME="auxint2" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="General integer"/>
         <FIELD NAME="auxint3" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="General integer"/>
-        <FIELD NAME="unsafetrusted" TYPE="int" LENGTH="1" NOTNULL="false" SEQUENCE="false" COMMENT="NULL for safe content, for unsafe content 1 means XSS is allowed, 0 means all HTML and files are sanitised"/>
-        <FIELD NAME="hidden" TYPE="int" LENGTH="1" NOTNULL="false" SEQUENCE="false" COMMENT="1 means normal users cannot see the content item, 0 means visible"/>
+        <FIELD NAME="unsafetrusted" TYPE="int" LENGTH="1" NOTNULL="false" SEQUENCE="false" COMMENT="NULL for safe content, for unsafe content 1 means XSS is allowed, 0 means HTML is cleaned and files are always sent as downloads"/>
+        <FIELD NAME="hidden" TYPE="int" LENGTH="1" NOTNULL="false" SEQUENCE="false" COMMENT="1 means users without mod/mubook:viewhiddencontent cannot see the content item, 0 means visible"/>
         <FIELD NAME="originjson" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Optional info related to origin of content - such as import source, restored snapshot id, etc."/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>

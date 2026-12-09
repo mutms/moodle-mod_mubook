@@ -23,6 +23,10 @@ use mod_mubook\local\content;
 /**
  * Hook for registering of content type classes.
  *
+ * The type must be equal to the class short name and 'unknown' is reserved.
+ * Classes from other plugins must override get_name(), get_create_form_classname()
+ * and get_update_form_classname().
+ *
  * @package    mod_mubook
  * @copyright  2025 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -48,7 +52,7 @@ final class content_classes {
      * Register content class.
      *
      * @param string $type
-     * @param string $classname
+     * @param string $classname name of class extending content
      * @return void
      */
     public function register(string $type, string $classname): void {
@@ -70,7 +74,7 @@ final class content_classes {
     /**
      * Returns all registered content classes.
      *
-     * @return \class-string[]
+     * @return class-string<content>[]
      */
     public function get_classes(): array {
         return $this->classes;

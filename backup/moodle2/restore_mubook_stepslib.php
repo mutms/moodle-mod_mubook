@@ -113,9 +113,10 @@ class restore_mubook_activity_structure_step extends restore_activity_structure_
         $classname = $cman->get_class($data->type);
         if ($classname) {
             if ($classname::is_unsafe()) {
+                // Same-site backups keep the trusted flag, restore capabilities carry RISK_XSS anyway.
                 if (!get_config('mubook', 'restoreothertrustunsafe')) {
                     if (!$this->get_task()->is_samesite()) {
-                        // Do not trust unsafe raw HTML form other sites!
+                        // Do not trust unsafe raw HTML from other sites!
                         $data->unsafetrusted = 0;
                     }
                 }

@@ -38,7 +38,7 @@ use tool_mulib\output\muform\dialog\link;
  * @property-read int $auxint1
  * @property-read int $auxint2
  * @property-read int $auxint3
- * @property-read int $unsafetrusted
+ * @property-read int|null $unsafetrusted
  * @property-read int $hidden
  * @property-read string $originjson
  * @property-read int $timecreated
@@ -103,7 +103,7 @@ abstract class content {
     }
 
     /**
-     * Returns one line description of the content block instable.
+     * Returns one line description of the content instance.
      *
      * @return string
      */
@@ -117,7 +117,8 @@ abstract class content {
     /**
      * Is the content type unsafe?
      *
-     * Unsafe content requires 'mod/mubook:usexss' for creation and updates.
+     * Unsafe content requires 'mod/mubook:usexss' for creation and updates,
+     * deleting it needs only 'mod/mubook:editcontent'.
      *
      * @return bool
      */
@@ -252,7 +253,7 @@ abstract class content {
         $record = $DB->get_record('mubook_content', ['id' => $record->id], '*', MUST_EXIST);
         $content = $cman->create_instance($record, $chapter);
 
-        \mod_mubook\event\content_updated::create_from_content($this)->trigger();
+        \mod_mubook\event\content_updated::create_from_content($content)->trigger();
 
         return $content;
     }
@@ -540,8 +541,8 @@ abstract class content {
      * @param \renderer_base $output
      * @param toc $toc
      * @param bool $editing
-     * @param int $firstheading
-     * @param int $headingoffset
+     * @param int $firstheading HTML level of the first heading (1-6)
+     * @param int $headingoffset levels added to the visual heading size via CSS class, used by Markdown only
      * @return string
      */
     public function render(\renderer_base $output, toc $toc, bool $editing, int $firstheading, int $headingoffset = 0): string {
@@ -551,8 +552,11 @@ abstract class content {
     /**
      * Send attachment file.
      *
+     * Files of safe content types are always sent as downloads, any user with
+     * 'mod/mubook:editcontent' may upload them and inline HTML or SVG would run in the site origin.
+     *
      * @param string $fullpath
-     * @param bool $forcedownload
+     * @param bool $forcedownload ignored here, see unsafehtml::send_file()
      * @param array $options
      * @return void|false
      */
