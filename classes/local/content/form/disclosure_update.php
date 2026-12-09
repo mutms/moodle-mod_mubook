@@ -44,7 +44,12 @@ final class disclosure_update extends \mod_mubook\local\form\content_update_base
         $nextinfo = null;
         foreach ($chapter->get_contents() as $c) {
             if ($c->sortorder == $content->sortorder + 1) {
-                $nextinfo = $c->get_identification();
+                if ($c->can_view()) {
+                    $nextinfo = $c->get_identification();
+                } else {
+                    // Do not preview hidden content.
+                    $nextinfo = $c->sortorder . ' - ' . $c::get_name();
+                }
                 break;
             }
         }
