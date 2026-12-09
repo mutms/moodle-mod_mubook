@@ -63,6 +63,32 @@ final class unknown_test extends \advanced_testcase {
         $this->assertEquals($record, $content->get_record());
     }
 
+    public function test_render(): void {
+        global $DB, $PAGE;
+
+        /** @var \mod_mubook_generator $generator */
+        $generator = $this->getDataGenerator()->get_plugin_generator('mod_mubook');
+
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $mubook = $this->getDataGenerator()->create_module('mubook', ['course' => $course->id]);
+        $chapter = $generator->create_chapter(['mubookid' => $mubook->id]);
+
+        $content1 = $generator->create_chapter_content([
+            'chapterid' => $chapter->id,
+            'type' => 'unknown',
+        ]);
+        // Restored backups store the type as it is.
+        $DB->set_field('mubook_content', 'type', '<b>x</b>', ['id' => $content1->id]);
+        $record = $DB->get_record('mubook_content', ['id' => $content1->id], '*', MUST_EXIST);
+        $content = new unknown($record, $chapter, $mubook, $chapter->get_context());
+
+        $toc = new \mod_mubook\local\toc($mubook);
+        $html = $content->render($PAGE->get_renderer('core'), $toc, false, 2);
+        $this->assertStringContainsString('&lt;b&gt;x&lt;/b&gt;', $html);
+        $this->assertStringNotContainsString('<b>', $html);
+    }
+
     public function test_get_type(): void {
         $this->assertSame('unknown', unknown::get_type());
     }

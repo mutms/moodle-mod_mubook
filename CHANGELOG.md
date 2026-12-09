@@ -19,3 +19,4 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 - chapter tags were not saved when only tags changed
 - HTML in inline math was not escaped, it ignored the Markdown HTML setting and broke formulas such as `a<b`
 - disclosure button settings previewed text of the next content even when hidden from the user
+- disclosure button labels and unknown content types from restored backups were not cleaned before display

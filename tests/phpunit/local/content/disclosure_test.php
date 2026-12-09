@@ -64,6 +64,45 @@ final class disclosure_test extends \advanced_testcase {
         $this->assertEquals($record, $content->get_record());
     }
 
+    public function test_render(): void {
+        global $DB, $PAGE;
+
+        /** @var \mod_mubook_generator $generator */
+        $generator = $this->getDataGenerator()->get_plugin_generator('mod_mubook');
+
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $mubook = $this->getDataGenerator()->create_module('mubook', ['course' => $course->id]);
+        $chapter = $generator->create_chapter(['mubookid' => $mubook->id]);
+
+        /** @var disclosure $content1 */
+        $content1 = $generator->create_chapter_content([
+            'chapterid' => $chapter->id,
+            'type' => 'disclosure',
+        ]);
+        $generator->create_chapter_content([
+            'chapterid' => $chapter->id,
+            'type' => 'html',
+            'data1' => '<p>Solution</p>',
+        ]);
+        // Restored backups store the labels as they are.
+        $DB->set_field('mubook_content', 'data1', json_encode([
+            'labelshow' => 'Reveal <script>alert(1)</script>',
+            'labelhide' => '<img src="x" onerror="alert(2)">Conceal',
+            'labelprinted' => '',
+        ]), ['id' => $content1->id]);
+        $record = $DB->get_record('mubook_content', ['id' => $content1->id], '*', MUST_EXIST);
+        $content = new disclosure($record, $chapter, $mubook, $chapter->get_context());
+
+        $toc = new \mod_mubook\local\toc($mubook);
+        $html = $content->render($PAGE->get_renderer('core'), $toc, false, 2);
+        $this->assertStringContainsString('Reveal', $html);
+        $this->assertStringContainsString('Conceal', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringNotContainsString('onerror', $html);
+        $this->assertStringContainsString(get_string('content_type_disclosure_printed', 'mod_mubook'), $html);
+    }
+
     public function test_get_type(): void {
         $this->assertSame('disclosure', disclosure::get_type());
     }

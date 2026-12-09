@@ -42,17 +42,24 @@ final class disclosure extends \mod_mubook\local\content {
             }
         }
 
+        // Custom labels are cleaned again, restored backups do not go through the form.
         $labelshow = $options->labelshow ?? '';
         if (trim($labelshow) === '') {
             $labelshow = get_string('content_type_disclosure_show', 'mod_mubook');
+        } else {
+            $labelshow = clean_text($labelshow);
         }
         $labelhide = $options->labelhide ?? '';
         if (trim($labelhide) === '') {
             $labelhide = get_string('content_type_disclosure_hide', 'mod_mubook');
+        } else {
+            $labelhide = clean_text($labelhide);
         }
         $labelprinted = $options->labelprinted ?? '';
         if (trim($labelprinted) === '') {
             $labelprinted = get_string('content_type_disclosure_printed', 'mod_mubook');
+        } else {
+            $labelprinted = clean_text($labelprinted);
         }
 
         $data = [
