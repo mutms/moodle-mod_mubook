@@ -102,6 +102,10 @@ class mod_mubook_generator extends \testing_module_generator {
         if (!isset($record->sortorder)) {
             $record->sortorder = 0;
         }
+        if (isset($record->data1)) {
+            // Behat tables cannot contain new lines.
+            $record->data1 = str_replace('\n', "\n", $record->data1);
+        }
 
         $content = $classname::create($record);
 
