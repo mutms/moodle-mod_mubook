@@ -12,6 +12,11 @@ class MathInlineTest extends TestBase {
         );
 
         $this->assertSame(
+            "<p>inline math \\(a&lt;b &amp;&amp; &lt;div class=&quot;x&quot;&gt;\\) test</p>\n",
+            (string)$converter->convert('inline math $`a<b && <div class="x">`$ test')
+        );
+
+        $this->assertSame(
             "<p>inline math $1/2=0.5$ test</p>\n",
             (string)$converter->convert('inline math $1/2=0.5$ test')
         );

@@ -5,6 +5,7 @@ namespace MuTMS\CommonMark\Extra;
 use League\CommonMark\Node\Node;
 use League\CommonMark\Renderer\ChildNodeRendererInterface;
 use League\CommonMark\Renderer\NodeRendererInterface;
+use League\CommonMark\Util\Xml;
 
 final class MathInlineRenderer implements NodeRendererInterface {
     /**
@@ -14,6 +15,7 @@ final class MathInlineRenderer implements NodeRendererInterface {
      */
     public function render(Node $node, ChildNodeRendererInterface $childRenderer): string {
         MathInline::assertInstanceOf($node);
-        return '\(' . $node->getExpression() . '\)';
+        // Escaped like math blocks, MathJax reads the decoded text.
+        return '\(' . Xml::escape($node->getExpression()) . '\)';
     }
 }

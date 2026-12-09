@@ -17,3 +17,4 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 ### Fixed
 
 - chapter tags were not saved when only tags changed
+- HTML in inline math was not escaped, it ignored the Markdown HTML setting and broke formulas such as `a<b`

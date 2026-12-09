@@ -29,7 +29,7 @@
   <library>
     <location>vendor/mutms/commonmark-extra</location>
     <name>mutms/commonmark-extra</name>
-    <version>dev-main (78a1fe8)</version>
+    <version>dev-main (7bed31d)</version>
     <license>MIT</license>
     <repository>https://github.com/mutms/commonmark-extra</repository>
   </library>

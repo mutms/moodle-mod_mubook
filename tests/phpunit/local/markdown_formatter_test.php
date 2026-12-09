@@ -193,6 +193,11 @@ final class markdown_formatter_test extends \advanced_testcase {
                 [],
                 "<p>Formula \\(1+2\\) here</p>\n",
             ],
+            'math inline html' => [
+                'Formula $`a<b`$ and $`<div class="modal">x</div>`$',
+                [],
+                "<p>Formula \\(a&lt;b\\) and \\(&lt;div class=\"modal\"&gt;x&lt;/div&gt;\\)</p>\n",
+            ],
             'math block' => [
                 "```math\nx^2\n```",
                 [],

@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => 'dev-MOODLE_503_DEV',
         'version' => 'dev-MOODLE_503_DEV',
-        'reference' => '6553301d4b3d000e24c68248aac20fbc720731b5',
+        'reference' => 'ef6e64ce364ffd134f64858441217b22cfeb3ce1',
         'type' => 'library',
         'install_path' => __DIR__ . '/../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => 'dev-MOODLE_503_DEV',
             'version' => 'dev-MOODLE_503_DEV',
-            'reference' => '6553301d4b3d000e24c68248aac20fbc720731b5',
+            'reference' => 'ef6e64ce364ffd134f64858441217b22cfeb3ce1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../',
             'aliases' => array(),
@@ -49,7 +49,7 @@
         'mutms/commonmark-extra' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '78a1fe8b924b9479503db273f0c14720db4572e9',
+            'reference' => '7bed31ddbc27aa813a1843fd5b982a70d0462b7e',
             'type' => 'commonmark-extension',
             'install_path' => __DIR__ . '/../mutms/commonmark-extra',
             'aliases' => array(
