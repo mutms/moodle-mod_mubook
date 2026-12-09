@@ -101,6 +101,16 @@ $string['markdown_html_strip'] = 'HTML entfernen';
 $string['markdown_task_completed'] = 'Aufgabe erledigt';
 $string['markdown_task_notcompleted'] = 'Aufgabe nicht erledigt';
 $string['modulename'] = 'Interaktives Buch';
+$string['modulename_help'] = '#### Hauptfunktionen
+* Kapitel und Unterkapitel mit Inhaltsverzeichnis und Navigation zum vorherigen und nächsten Kapitel
+* Inhalte in Markdown oder HTML, mit mathematischen Formeln, Code und Hinweisen
+* Lösung-anzeigen-Schaltflächen und verborgene Inhalte für Lehrende
+* Alle Kapitel auf einer Seite, druckfertig
+
+#### Einsatzmöglichkeiten
+* Kursunterlagen, Lehrbücher und Handbücher
+* Übungen mit Lösungen, die Teilnehmende aufdecken können
+* Bücher, die gemeinsam mit Teilnehmenden geschrieben werden';
 $string['modulename_link'] = 'mod/mubook/view';
 $string['modulenameplural'] = 'Interaktive Bücher';
 $string['mubook:addinstance'] = 'Neues interaktives Buch hinzufügen';

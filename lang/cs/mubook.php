@@ -97,6 +97,16 @@ $string['markdown_html_strip'] = 'Odebrat HTML';
 $string['markdown_task_completed'] = 'Úkol dokončen';
 $string['markdown_task_notcompleted'] = 'Úkol nedokončen';
 $string['modulename'] = 'Interaktivní kniha';
+$string['modulename_help'] = '#### Hlavní funkce
+* Kapitoly a podkapitoly s obsahem a navigací na předchozí a další kapitolu
+* Obsah psaný v Markdownu nebo HTML, s matematickými vzorci, kódem a upozorněními
+* Tlačítka pro zobrazení řešení a skrytý obsah pro učitele
+* Všechny kapitoly na jedné stránce, připravené k tisku
+
+#### Možnosti využití
+* Studijní materiály, učebnice a příručky
+* Cvičení s řešeními, která si studenti mohou zobrazit
+* Knihy psané společně se studenty';
 $string['modulename_link'] = 'mod/mubook/view';
 $string['modulenameplural'] = 'Interaktivní knihy';
 $string['mubook:addinstance'] = 'Přidat novou interaktivní knihu';

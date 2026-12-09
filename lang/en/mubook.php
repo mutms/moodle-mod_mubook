@@ -97,6 +97,16 @@ $string['markdown_html_strip'] = 'Remove HTML';
 $string['markdown_task_completed'] = 'Task completed';
 $string['markdown_task_notcompleted'] = 'Task not completed';
 $string['modulename'] = 'Interactive book';
+$string['modulename_help'] = '#### Key features
+* Chapters and sub-chapters with a table of contents and previous/next navigation
+* Content written in Markdown or HTML, with maths formulas, code and alerts
+* Show solution buttons and hidden content for teachers
+* All chapters on one page, ready for printing
+
+#### Ways to use it
+* Course notes, textbooks and manuals
+* Exercises with solutions students can reveal
+* Books written together with students';
 $string['modulename_link'] = 'mod/mubook/view';
 $string['modulenameplural'] = 'Interactive books';
 $string['mubook:addinstance'] = 'Add a new interactive book';
