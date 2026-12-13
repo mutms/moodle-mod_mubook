@@ -77,7 +77,7 @@ final class content_updated_test extends \advanced_testcase {
         $this->assertSame('mubook_content', $event->objecttable);
         $this->assertSame('Content updated', $event::get_name());
         $description = $event->get_description();
-        $tenanturl = new \core\url('/mod/mubook/viewchapter.php', ['id' => $chapter->id]);
-        $this->assertSame($tenanturl->out(false), $event->get_url()->out(false));
+        $expectedurl = new \core\url('/mod/mubook/viewchapter.php', ['id' => $chapter->id]);
+        $this->assertSame($expectedurl->out(false), $event->get_url()->out(false));
     }
 }

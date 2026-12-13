@@ -32,15 +32,15 @@ use tool_mulib\output\muform\dialog\link;
  * @property-read string $type
  * @property-read int $chapterid
  * @property-read int $sortorder
- * @property-read string $data1
- * @property-read string $data2
- * @property-read string $data3
- * @property-read int $auxint1
- * @property-read int $auxint2
- * @property-read int $auxint3
+ * @property-read string|null $data1
+ * @property-read string|null $data2
+ * @property-read string|null $data3
+ * @property-read int|null $auxint1
+ * @property-read int|null $auxint2
+ * @property-read int|null $auxint3
  * @property-read int|null $unsafetrusted
- * @property-read int $hidden
- * @property-read string $originjson
+ * @property-read int|null $hidden
+ * @property-read string|null $originjson
  * @property-read int $timecreated
  * @property-read int $timemodified
  *
@@ -422,7 +422,7 @@ abstract class content {
     }
 
     /**
-     * Returns content creation class.
+     * Returns content creation form class name.
      *
      * @return class-string<\mod_mubook\local\form\content_create_base>
      */
@@ -455,6 +455,7 @@ abstract class content {
 
     /**
      * Returns content update URL.
+     *
      * @return url|null
      */
     public function get_update_url(): ?url {
@@ -465,7 +466,7 @@ abstract class content {
     }
 
     /**
-     * Returns content update class.
+     * Returns content update form class name.
      *
      * @return class-string<\mod_mubook\local\form\content_update_base>
      */

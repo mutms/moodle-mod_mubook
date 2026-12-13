@@ -64,7 +64,7 @@ $string['content_type_disclosure_printed_custom'] = 'Eigene Beschriftung für de
 $string['content_type_disclosure_show'] = 'Lösung anzeigen';
 $string['content_type_disclosure_show_custom'] = 'Eigene Beschriftung zum Anzeigen';
 $string['content_type_disclosure_target'] = 'Zielinhalt';
-$string['content_type_disclosure_target_info'] = 'Die Lösungsanzeige betrifft den nächsten Inhalt im selben Kapitel';
+$string['content_type_disclosure_target_info'] = 'Die Lösungsanzeige betrifft den nächsten Inhalt im selben Kapitel.';
 $string['content_type_disclosure_target_none'] = 'Es gibt kein nächstes Element, die Lösungsanzeige wird deaktiviert.';
 $string['content_type_html'] = 'HTML-Text';
 $string['content_type_markdown'] = 'Markdown-Text';
@@ -104,13 +104,13 @@ $string['modulename'] = 'Interaktives Buch';
 $string['modulename_help'] = '#### Hauptfunktionen
 * Kapitel und Unterkapitel mit Inhaltsverzeichnis und Navigation zum vorherigen und nächsten Kapitel
 * Inhalte in Markdown oder HTML, mit mathematischen Formeln, Code und Hinweisen
-* Lösung-anzeigen-Schaltflächen und verborgene Inhalte für Lehrende
+* Lösung-anzeigen-Schaltflächen und verborgene Inhalte für Trainer/innen
 * Alle Kapitel auf einer Seite, druckfertig
 
 #### Einsatzmöglichkeiten
 * Kursunterlagen, Lehrbücher und Handbücher
-* Übungen mit Lösungen, die Teilnehmende aufdecken können
-* Bücher, die gemeinsam mit Teilnehmenden geschrieben werden';
+* Übungen mit Lösungen, die Teilnehmer/innen aufdecken können
+* Bücher, die gemeinsam mit Teilnehmer/innen geschrieben werden';
 $string['modulename_link'] = 'mod/mubook/view';
 $string['modulenameplural'] = 'Interaktive Bücher';
 $string['mubook:addinstance'] = 'Neues interaktives Buch hinzufügen';

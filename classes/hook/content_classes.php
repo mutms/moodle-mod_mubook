@@ -61,7 +61,7 @@ final class content_classes {
             return;
         }
         if (isset($this->classes[$type])) {
-            debugging("Class type '$type' is already registered to '{$this->classes[$type]}' class");
+            debugging("Content type '$type' is already registered to class '{$this->classes[$type]}'");
             return;
         }
         if (!is_subclass_of($classname, content::class)) {

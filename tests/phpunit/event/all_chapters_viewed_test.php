@@ -70,7 +70,7 @@ final class all_chapters_viewed_test extends \advanced_testcase {
         $this->assertSame('mubook', $event->objecttable);
         $this->assertSame('All chapters page viewed', $event::get_name());
         $description = $event->get_description();
-        $tenanturl = new \core\url('/mod/mubook/viewall.php', ['id' => $mubook->cmid]);
-        $this->assertSame($tenanturl->out(false), $event->get_url()->out(false));
+        $expectedurl = new \core\url('/mod/mubook/viewall.php', ['id' => $mubook->cmid]);
+        $this->assertSame($expectedurl->out(false), $event->get_url()->out(false));
     }
 }

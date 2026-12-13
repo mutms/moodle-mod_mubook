@@ -28,7 +28,7 @@ class restore_mubook_activity_structure_step extends restore_activity_structure_
     /**
      * Define restore structure.
      *
-     * @return mixed
+     * @return array
      */
     protected function define_structure() {
         $paths = [];

@@ -23,7 +23,7 @@ require_once($CFG->dirroot . '/mod/mubook/backup/moodle2/backup_mubook_stepslib.
 require_once($CFG->dirroot . '/mod/mubook/backup/moodle2/backup_mubook_settingslib.php');
 
 /**
- * Description of mubook backup task.
+ * Interactive book backup task.
  *
  * @package    mod_mubook
  * @copyright  2010 Petr Skoda

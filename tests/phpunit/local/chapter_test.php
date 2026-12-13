@@ -64,6 +64,8 @@ final class chapter_test extends \advanced_testcase {
     }
 
     public function test_create(): void {
+        global $DB;
+
         $this->setAdminUser();
 
         $course = $this->getDataGenerator()->create_course();
@@ -168,6 +170,22 @@ final class chapter_test extends \advanced_testcase {
         $this->assertSame('3', $subchapter1x3->sortorder);
         $this->assertSame('2', $chapter2->sortorder);
         $this->assertSame('3', $chapter3->sortorder);
+
+        // Orphaned chapter nested in a sub-chapter cannot be used as parent.
+        $orphaned = chapter::create((object)['mubookid' => $mubook1->id, 'title' => 'Orphaned']);
+        $DB->set_field('mubook_chapter', 'parentid', $subchapter1x2->id, ['id' => $orphaned->id]);
+        try {
+            chapter::create((object)[
+                'mubookid' => $mubook1->id,
+                'title' => 'Nested',
+                'subchapter' => 1,
+                'position' => $orphaned->id,
+            ]);
+            $this->fail('Exception expected');
+        } catch (\core\exception\moodle_exception $ex) {
+            $this->assertInstanceOf(\core\exception\invalid_parameter_exception::class, $ex);
+            $this->assertStringContainsString('Sub-chapters cannot be nested', $ex->getMessage());
+        }
     }
 
     public function test_magic_methods(): void {
@@ -354,6 +372,27 @@ final class chapter_test extends \advanced_testcase {
         $this->assertSame('2', $subchapter2x3->sortorder);
         $this->assertSame('1', $subchapter2x2->sortorder);
         $this->assertSame('2', $subchapter2x3->sortorder);
+
+        $chapter5 = $generator->create_chapter(['mubookid' => $mubook1->id]);
+        try {
+            chapter::move($chapter5->id, true, $chapter5->id);
+            $this->fail('Exception expected');
+        } catch (\core\exception\moodle_exception $ex) {
+            $this->assertInstanceOf(\core\exception\invalid_parameter_exception::class, $ex);
+            $this->assertStringContainsString('Chapter cannot become own sub-chapter', $ex->getMessage());
+        }
+
+        $orphaned3 = $generator->create_chapter(['mubookid' => $mubook1->id]);
+        $DB->set_field('mubook_chapter', 'parentid', $subchapter2x2->id, ['id' => $orphaned3->id]);
+        try {
+            chapter::move($chapter5->id, true, $orphaned3->id);
+            $this->fail('Exception expected');
+        } catch (\core\exception\moodle_exception $ex) {
+            $this->assertInstanceOf(\core\exception\invalid_parameter_exception::class, $ex);
+            $this->assertStringContainsString('Sub-chapters cannot be nested', $ex->getMessage());
+        }
+        $chapter5 = self::refetch_chapter($chapter5);
+        $this->assertSame(null, $chapter5->parentid);
     }
 
     public function test_get_record(): void {

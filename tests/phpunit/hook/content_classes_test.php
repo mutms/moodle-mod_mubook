@@ -57,7 +57,7 @@ final class content_classes_test extends \advanced_testcase {
         $this->assertDebuggingNotCalled();
 
         $cc->register('html', \mod_mubook\local\content\html::class);
-        $this->assertDebuggingCalled("Class type 'html' is already registered to 'mod_mubook\local\content\html' class");
+        $this->assertDebuggingCalled("Content type 'html' is already registered to class 'mod_mubook\local\content\html'");
 
         $cc->register('xurlx', \core\url::class);
         $this->assertDebuggingCalled("Class 'core\url' for type 'xurlx' is invalid");

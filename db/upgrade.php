@@ -27,7 +27,7 @@
 /**
  * Upgrade interactive books.
  *
- * @param mixed $oldversion
+ * @param int $oldversion
  * @return true
  */
 function xmldb_mubook_upgrade($oldversion): bool {

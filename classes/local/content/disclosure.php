@@ -81,21 +81,21 @@ final class disclosure extends \mod_mubook\local\content {
      * @return void
      */
     public static function callback_content_post_render(content_post_render $hook): void {
-        $targettedby = null;
+        $targetedby = null;
         foreach ($hook->chapter->get_contents() as $content) {
             if ($content->type !== 'disclosure') {
                 continue;
             }
             if ($content->sortorder + 1 == $hook->content->sortorder) {
-                $targettedby = $content;
+                $targetedby = $content;
             }
         }
-        if (!$targettedby) {
+        if (!$targetedby) {
             return;
         }
 
         $data = [
-            'targettedbyid' => $targettedby->id,
+            'targetedbyid' => $targetedby->id,
             'editing' => $hook->editing,
             'html' => $hook->html,
         ];

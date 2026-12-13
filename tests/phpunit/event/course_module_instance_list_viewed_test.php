@@ -72,7 +72,7 @@ final class course_module_instance_list_viewed_test extends \advanced_testcase {
         $this->assertSame(null, $event->objecttable);
         $this->assertSame('Course module instance list viewed', $event::get_name());
         $description = $event->get_description();
-        $tenanturl = new \core\url('/mod/mubook/index.php', ['id' => $course->id]);
-        $this->assertSame($tenanturl->out(false), $event->get_url()->out(false));
+        $expectedurl = new \core\url('/mod/mubook/index.php', ['id' => $course->id]);
+        $this->assertSame($expectedurl->out(false), $event->get_url()->out(false));
     }
 }

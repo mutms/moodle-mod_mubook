@@ -69,7 +69,7 @@ final class chapter_created_test extends \advanced_testcase {
         $this->assertSame('mubook_chapter', $event->objecttable);
         $this->assertSame('Chapter created', $event::get_name());
         $description = $event->get_description();
-        $tenanturl = new \core\url('/mod/mubook/viewchapter.php', ['id' => $chapter->id]);
-        $this->assertSame($tenanturl->out(false), $event->get_url()->out(false));
+        $expectedurl = new \core\url('/mod/mubook/viewchapter.php', ['id' => $chapter->id]);
+        $this->assertSame($expectedurl->out(false), $event->get_url()->out(false));
     }
 }

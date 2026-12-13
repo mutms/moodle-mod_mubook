@@ -70,7 +70,7 @@ final class course_module_viewed_test extends \advanced_testcase {
         $this->assertSame('mubook', $event->objecttable);
         $this->assertSame('Course module viewed', $event::get_name());
         $description = $event->get_description();
-        $tenanturl = new \core\url('/mod/mubook/view.php', ['id' => $mubook->cmid]);
-        $this->assertSame($tenanturl->out(false), $event->get_url()->out(false));
+        $expectedurl = new \core\url('/mod/mubook/view.php', ['id' => $mubook->cmid]);
+        $this->assertSame($expectedurl->out(false), $event->get_url()->out(false));
     }
 }

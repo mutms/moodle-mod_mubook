@@ -12,8 +12,6 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 
 ### Changed
 
-- migration to new forms library
-- bundled libraries are loaded without their Composer autoloader
 - upgraded bundled libraries, including league/commonmark 2.10.11
 - capability names and setting descriptions are more precise
 

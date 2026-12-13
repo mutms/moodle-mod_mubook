@@ -95,6 +95,9 @@ final class chapter {
             } else {
                 $parent = $afterchapter;
             }
+            if ($parent->parentid !== null) {
+                throw new invalid_parameter_exception('Sub-chapters cannot be nested');
+            }
         } else {
             if (!isset($data->position)) {
                 $sortorder = 1 + (int)$DB->get_field('mubook_chapter', 'MAX(sortorder)', ['mubookid' => $mubook->id, 'parentid' => null]);
@@ -263,7 +266,8 @@ final class chapter {
      *
      * @param int $chapterid
      * @param bool $subchapter
-     * @param int $position chapter id, item is placed right after it, 0 means first chapter
+     * @param int $position id of chapter to move after, 0 means first top-level chapter;
+     *                    for sub-chapters a top-level chapter id means first in it
      * @return chapter
      */
     public static function move(int $chapterid, bool $subchapter, int $position): chapter {
@@ -290,6 +294,12 @@ final class chapter {
                 $sortorder = $afterchapter->sortorder + 1;
             } else {
                 $parent = $afterchapter;
+            }
+            if ($parent->parentid !== null) {
+                throw new invalid_parameter_exception('Sub-chapters cannot be nested');
+            }
+            if ($parent->id == $record->id) {
+                throw new invalid_parameter_exception('Chapter cannot become own sub-chapter');
             }
         } else {
             if ($position) {
@@ -418,7 +428,8 @@ final class chapter {
      * Returns dialog link for creation of a chapter.
      *
      * @param stdClass $mubook
-     * @param int $position
+     * @param int $position id of chapter to insert after, 0 means first top-level chapter;
+     *                    for sub-chapters a top-level chapter id means first in it
      * @param bool $subchapter
      * @param int $fromcreatechapterid -1 when not part of chapter creation, 0 when started from the table of contents, otherwise id of the chapter page it started from
      * @return link
@@ -520,7 +531,7 @@ final class chapter {
         $context = $this->get_context();
 
         if ($this->record->mubookid != $mubook->id) {
-            throw new coding_exception('mismatched toc');
+            throw new coding_exception('Book id mismatch');
         }
 
         $cman = \core\di::get(\mod_mubook\local\content_manager::class);

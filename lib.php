@@ -110,9 +110,9 @@ function mubook_update_instance($data, $mform) {
 }
 
 /**
- * Delete book instance by activity id.
+ * Delete book instance by instance id.
  *
- * @param int $id
+ * @param int $id mubook instance id
  * @return bool success
  */
 function mubook_delete_instance($id) {

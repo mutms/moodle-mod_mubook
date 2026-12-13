@@ -18,7 +18,7 @@
 // phpcs:disable moodle.Files.LineLength.TooLong
 
 /**
- * Description of mubook backup settings.
+ * Interactive book backup settings.
  *
  * @package    mod_mubook
  * @copyright  2010 Petr Skoda
